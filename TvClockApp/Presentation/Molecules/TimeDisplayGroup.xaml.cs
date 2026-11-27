@@ -1,0 +1,27 @@
+namespace TvClockApp.Presentation.Molecules;
+
+public partial class TimeDisplayGroup : ContentView
+{
+    public static readonly BindableProperty TimeProperty =
+        BindableProperty.Create(nameof(Time), typeof(string), typeof(TimeDisplayGroup), string.Empty);
+
+    public static readonly BindableProperty DateProperty =
+        BindableProperty.Create(nameof(Date), typeof(string), typeof(TimeDisplayGroup), string.Empty);
+
+    public string Time
+    {
+        get => (string)GetValue(TimeProperty);
+        set => SetValue(TimeProperty, value);
+    }
+
+    public string Date
+    {
+        get => (string)GetValue(DateProperty);
+        set => SetValue(DateProperty, value);
+    }
+
+    public TimeDisplayGroup()
+    {
+        InitializeComponent();
+    }
+}

@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace TvClockApp;
+﻿namespace TvClockApp;
 
 public partial class App : Application
 {

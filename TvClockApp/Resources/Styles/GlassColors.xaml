@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="GlassSurfaceColor">#26FFFFFF</Color>
+    <Color x:Key="GlassStrokeColor">#40FFFFFF</Color>
+    <Color x:Key="GlassShadowColor">#66000000</Color>
+
+    <SolidColorBrush x:Key="GlassSurfaceBrush" Color="{StaticResource GlassSurfaceColor}" />
+    <SolidColorBrush x:Key="GlassStrokeBrush"  Color="{StaticResource GlassStrokeColor}" />
+    <SolidColorBrush x:Key="GlassShadowBrush"  Color="{StaticResource GlassShadowColor}" />
+
+    <Color x:Key="DefaultBackdropColor">#1A1B2E</Color>
+    <SolidColorBrush x:Key="DefaultBackdropBrush" Color="{StaticResource DefaultBackdropColor}" />
+
+    <LinearGradientBrush x:Key="BackdropGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1A1B2E" Offset="0.0" />
+        <GradientStop Color="#0D1022" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <Color x:Key="PrimaryTextColor">#FFFFFFFF</Color>
+    <Color x:Key="SecondaryTextColor">#CCFFFFFF</Color>
+    <Color x:Key="CaptionTextColor">#99FFFFFF</Color>
+
+    <x:Double x:Key="GlassCornerRadius">32</x:Double>
+    <x:Double x:Key="GlassStrokeThickness">1.5</x:Double>
+
+    <x:Double x:Key="TimeFontSize">180</x:Double>
+    <x:Double x:Key="DateFontSize">52</x:Double>
+    <x:Double x:Key="LocationCaptionFontSize">40</x:Double>
+
+</ResourceDictionary>
