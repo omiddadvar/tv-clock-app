@@ -1,7 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using TvClockApp.Application.Services;
 using TvClockApp.Domain.Entities;
 using TvClockApp.Domain.Interfaces;
+using TvClockApp.Presentation.Pages;
 
 namespace TvClockApp.Application.ViewModels;
 
@@ -54,7 +56,7 @@ public sealed partial class HomeViewModel : ObservableObject
     }
 
 
-    //[RelayCommand]
-    //private async Task OpenSettingsAsync()
-    //    => await Shell.Current.GoToAsync(nameof(Presentation.Pages.SettingsPage));
+    [RelayCommand]
+    private async Task OpenSettingsAsync()
+        => await Shell.Current.GoToAsync(nameof(SettingsPage));
 }
