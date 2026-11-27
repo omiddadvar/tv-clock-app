@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TvClockApp.Presentation.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:entities="clr-namespace:TvClockApp.Domain.Entities;assembly=TvClockApp"
+    xmlns:viewmodels="clr-namespace:TvClockApp.Application.ViewModels;assembly=TvClockApp"
+    x:DataType="viewmodels:SettingsViewModel"
+    Background="{StaticResource BackdropGradientBrush}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto" Padding="64" RowSpacing="48">
+
+        <!-- Scrollable config area -->
+        <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="40" HorizontalOptions="Center" MaximumWidthRequest="900">
+
+                <!-- Title -->
+                <Label
+                    Text="Settings"
+                    TextColor="{StaticResource PrimaryTextColor}"
+                    FontSize="56"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+
+                <!-- Location picker -->
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Location"
+                        TextColor="{StaticResource SecondaryTextColor}"
+                        FontSize="32" />
+
+                    <Picker
+                        ItemsSource="{Binding AvailableLocations}"
+                        SelectedItem="{Binding SelectedLocation, Mode=TwoWay}"
+                        ItemDisplayBinding="{Binding DisplayName, x:DataType=entities:LocationSetting}"
+                        TextColor="{StaticResource PrimaryTextColor}"
+                        BackgroundColor="{StaticResource GlassSurfaceBrush}"
+                        FontSize="32"
+                        HeightRequest="80" />
+                </VerticalStackLayout>
+
+                <!-- Color tiles -->
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Background Color"
+                        TextColor="{StaticResource SecondaryTextColor}"
+                        FontSize="32" />
+
+                    <CollectionView
+                        ItemsSource="{Binding AvailableColors}"
+                        HeightRequest="120"
+                        SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="24" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border
+                                    WidthRequest="96"
+                                    HeightRequest="96"
+                                    Stroke="{StaticResource GlassStrokeBrush}"
+                                    StrokeThickness="2"
+                                    BackgroundColor="{Binding .}">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="20" />
+                                    </Border.StrokeShape>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SettingsViewModel}}, Path=SelectColorCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom action bar: Cancel + Save -->
+        <HorizontalStackLayout
+            Grid.Row="1"
+            Spacing="32"
+            HorizontalOptions="Center">
+
+            <Button
+                Text="Cancel"
+                Command="{Binding CancelCommand}"
+                FontSize="32"
+                HeightRequest="80"
+                WidthRequest="240"
+                BackgroundColor="{StaticResource GlassSurfaceBrush}"
+                TextColor="{StaticResource PrimaryTextColor}"
+                BorderColor="{StaticResource GlassStrokeBrush}"
+                BorderWidth="2"
+                CornerRadius="40" />
+
+            <Button
+                Text="Save"
+                Command="{Binding SaveCommand}"
+                FontSize="32"
+                HeightRequest="80"
+                WidthRequest="240"
+                BackgroundColor="#CC2D6CDF"
+                TextColor="{StaticResource PrimaryTextColor}"
+                CornerRadius="40" />
+
+        </HorizontalStackLayout>
+
+    </Grid>
+</ContentPage>

@@ -89,6 +89,12 @@
 	  <MauiXaml Update="Presentation\Organisms\ClockSection.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Presentation\Pages\HomePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Presentation\Pages\SettingsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Resources\Styles\GlassColors.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
