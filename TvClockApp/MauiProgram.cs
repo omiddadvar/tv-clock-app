@@ -24,6 +24,7 @@ public static class MauiProgram
         builder.Services.AddApplicationServices();
         builder.Services.AddInfrastructureServices();
         builder.Services.AddPresentationServices();
+        builder.Services.AddTransient<AppShell>();
 
 #if DEBUG
         builder.Logging.AddDebug();
