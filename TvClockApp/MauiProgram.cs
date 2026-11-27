@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.LifecycleEvents;
 using TvClockApp.Application;
+using TvClockApp.Infrastructure;
 
 namespace TvClockApp;
 
@@ -20,6 +21,7 @@ public static class MauiProgram
             });
 
         builder.Services.AddApplicationServices();
+        builder.Services.AddInfrastructureServices();
 
 #if DEBUG
         builder.Logging.AddDebug();
