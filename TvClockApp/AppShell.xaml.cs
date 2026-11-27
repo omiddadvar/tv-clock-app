@@ -4,11 +4,12 @@ namespace TvClockApp;
 
 public partial class AppShell : Shell
 {
-    public AppShell()
+    public AppShell(IServiceProvider services)
     {
         InitializeComponent();
 
         Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
 
+        HomeContent.Content = services.GetRequiredService<HomePage>();
     }
 }

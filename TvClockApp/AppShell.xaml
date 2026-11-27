@@ -10,8 +10,8 @@
     Title="TvClockApp">
 
     <ShellContent
+        x:Name="HomeContent"
         Title="Clock"
-        ContentTemplate="{DataTemplate pages:HomePage}"
         Route="HomePage" />
 
 </Shell>
