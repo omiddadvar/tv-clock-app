@@ -8,6 +8,8 @@ namespace TvClockApp.Application.ViewModels;
 
 public sealed partial class SettingsViewModel : ObservableObject
 {
+    private const string DefaultBackgroundHex = "#1A1B2E";
+
     private readonly ISettingsRepository _settingsRepository;
 
     public SettingsViewModel(ISettingsRepository settingsRepository)
@@ -21,7 +23,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private LocationSetting? _selectedLocation;
 
     [ObservableProperty]
-    private string _selectedBackgroundHex = "#1A1B2E"; // default deep-blue glass base
+    private string _selectedBackgroundHex = DefaultBackgroundHex;
 
     public IReadOnlyList<string> AvailableColors { get; } = new[]
     {
@@ -35,11 +37,15 @@ public sealed partial class SettingsViewModel : ObservableObject
     public void Load()
     {
         SelectedLocation = _settingsRepository.GetSelectedLocation() ?? LocationCatalog.Default;
-        SelectedBackgroundHex = _settingsRepository.GetBackgroundColorHex() ?? "#1A1B2E";
+        SelectedBackgroundHex = _settingsRepository.GetBackgroundColorHex() ?? DefaultBackgroundHex;
     }
 
     [RelayCommand]
-    private void SelectColor(string hex) => SelectedBackgroundHex = hex;
+    private void SelectColor(string? hex)
+    {
+        if (!string.IsNullOrWhiteSpace(hex))
+            SelectedBackgroundHex = hex;
+    }
 
     [RelayCommand]
     private async Task SaveAsync()
@@ -53,5 +59,6 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task CancelAsync() => await Shell.Current.GoToAsync("..");
+    private async Task CancelAsync()
+        => await Shell.Current.GoToAsync("..");
 }

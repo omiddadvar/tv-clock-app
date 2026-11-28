@@ -1,47 +1,33 @@
-﻿using TvClockApp.Domain.Entities;
+﻿using TvClockApp.Application.Services;
+using TvClockApp.Domain.Entities;
 using TvClockApp.Domain.Interfaces;
 
 namespace TvClockApp.Infrastructure.Repositories;
 
 public sealed class MauiSettingsRepository : ISettingsRepository
 {
-    private const string KeyTimeZoneId = "settings.location.timezone_id";
-    private const string KeyCityName = "settings.location.city_name";
-    private const string KeyGmtOffset = "settings.location.gmt_offset";
-    private const string KeyBgColor = "settings.background.color_hex";
+    private const string SelectedLocationKey = "settings.selected_location_name";
+    private const string BackgroundColorKey = "settings.background_color_hex";
+    private const string DefaultBackgroundHex = "#1A1B2E";
 
     public LocationSetting? GetSelectedLocation()
     {
-        var timeZoneId = Preferences.Default.Get(KeyTimeZoneId, string.Empty);
-        if (string.IsNullOrWhiteSpace(timeZoneId))
+        var name = Preferences.Default.Get(SelectedLocationKey, string.Empty);
+        if (string.IsNullOrWhiteSpace(name))
             return null;
 
-        return new LocationSetting
-        {
-            TimeZoneId = timeZoneId,
-            CityName = Preferences.Default.Get(KeyCityName, string.Empty),
-            GmtOffset = Preferences.Default.Get(KeyGmtOffset, string.Empty),
-        };
+        return LocationCatalog.All.FirstOrDefault(l => l.DisplayName == name);
     }
 
     public void SaveSelectedLocation(LocationSetting location)
-    {
-        ArgumentNullException.ThrowIfNull(location);
-
-        Preferences.Default.Set(KeyTimeZoneId, location.TimeZoneId);
-        Preferences.Default.Set(KeyCityName, location.CityName);
-        Preferences.Default.Set(KeyGmtOffset, location.GmtOffset);
-    }
+        => Preferences.Default.Set(SelectedLocationKey, location.DisplayName);
 
     public string? GetBackgroundColorHex()
     {
-        var hex = Preferences.Default.Get(KeyBgColor, string.Empty);
+        var hex = Preferences.Default.Get(BackgroundColorKey, string.Empty);
         return string.IsNullOrWhiteSpace(hex) ? null : hex;
     }
 
     public void SaveBackgroundColorHex(string hex)
-    {
-        ArgumentNullException.ThrowIfNull(hex);
-        Preferences.Default.Set(KeyBgColor, hex);
-    }
+        => Preferences.Default.Set(BackgroundColorKey, hex ?? DefaultBackgroundHex);
 }

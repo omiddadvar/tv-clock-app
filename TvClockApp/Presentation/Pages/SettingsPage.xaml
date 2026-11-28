@@ -67,7 +67,7 @@
                                     </Border.StrokeShape>
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SettingsViewModel}}, Path=SelectColorCommand}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.SelectColorCommand}"
                                             CommandParameter="{Binding .}" />
                                     </Border.GestureRecognizers>
                                 </Border>
