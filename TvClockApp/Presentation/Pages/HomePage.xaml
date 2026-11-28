@@ -6,7 +6,7 @@
     xmlns:organisms="clr-namespace:TvClockApp.Presentation.Organisms"
     xmlns:viewmodels="clr-namespace:TvClockApp.Application.ViewModels;assembly=TvClockApp"
     x:DataType="viewmodels:HomeViewModel"
-    Background="{StaticResource BackdropGradientBrush}"
+    Background="{Binding BackgroundColor}"
     Shell.NavBarIsVisible="False">
 
     <Grid>

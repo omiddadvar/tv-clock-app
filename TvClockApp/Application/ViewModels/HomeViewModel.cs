@@ -30,12 +30,20 @@ public sealed partial class HomeViewModel : ObservableObject
     [ObservableProperty]
     private string _locationCaption = "Tehran";
 
+    [ObservableProperty]
+    private Color _backgroundColor = Color.FromArgb("#1A1B2E");
+
     // ---- Lifecycle ----
 
     public void Load()
     {
         _location = _settingsRepository.GetSelectedLocation() ?? LocationCatalog.Default;
         LocationCaption = _location.CityName;
+
+        var hex = _settingsRepository.GetBackgroundColorHex();
+        if (!string.IsNullOrWhiteSpace(hex) && Color.TryParse(hex, out var color))
+            BackgroundColor = color;
+
         Tick();
     }
 
