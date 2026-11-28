@@ -3,13 +3,20 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <Color x:Key="GlassSurfaceColor">#26FFFFFF</Color>
-    <Color x:Key="GlassStrokeColor">#40FFFFFF</Color>
-    <Color x:Key="GlassShadowColor">#66000000</Color>
+    <LinearGradientBrush x:Key="GlassSurfaceBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#40FFFFFF" Offset="0.0" />
+        <GradientStop Color="#14FFFFFF" Offset="0.45" />
+        <GradientStop Color="#26FFFFFF" Offset="1.0" />
+    </LinearGradientBrush>
 
-    <SolidColorBrush x:Key="GlassSurfaceBrush" Color="{StaticResource GlassSurfaceColor}" />
-    <SolidColorBrush x:Key="GlassStrokeBrush"  Color="{StaticResource GlassStrokeColor}" />
-    <SolidColorBrush x:Key="GlassShadowBrush"  Color="{StaticResource GlassShadowColor}" />
+    <LinearGradientBrush x:Key="GlassStrokeBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#99FFFFFF" Offset="0.0" />
+        <GradientStop Color="#26FFFFFF" Offset="0.55" />
+        <GradientStop Color="#59FFFFFF" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <Color x:Key="GlassShadowColor">#CC000814</Color>
+    <SolidColorBrush x:Key="GlassShadowBrush" Color="{StaticResource GlassShadowColor}" />
 
     <Color x:Key="DefaultBackdropColor">#1A1B2E</Color>
     <SolidColorBrush x:Key="DefaultBackdropBrush" Color="{StaticResource DefaultBackdropColor}" />

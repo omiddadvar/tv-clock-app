@@ -19,9 +19,9 @@
                 <Border.Shadow>
                     <Shadow
                         Brush="{StaticResource GlassShadowBrush}"
-                        Offset="0,8"
-                        Radius="24"
-                        Opacity="1.0" />
+                        Offset="0,16"
+                        Radius="40"
+                        Opacity="0.9" />
                 </Border.Shadow>
 
                 <ContentPresenter
