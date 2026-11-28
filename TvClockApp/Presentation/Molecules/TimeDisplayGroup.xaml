@@ -4,18 +4,24 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:atoms="clr-namespace:TvClockApp.Presentation.Atoms"
-    x:Name="Root">
+    xmlns:molecules="clr-namespace:TvClockApp.Presentation.Molecules"
+    x:DataType="molecules:TimeDisplayGroup">
 
-    <VerticalStackLayout Spacing="16" HorizontalOptions="Center" VerticalOptions="Center">
+    <ContentView.ControlTemplate>
+        <ControlTemplate>
+            <VerticalStackLayout Spacing="16"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
 
-        <atoms:TimeLabel Text="{Binding Source={x:Reference Root}, Path=Time}" />
+                <atoms:TimeLabel Text="{TemplateBinding Time}" />
 
-        <Label
-            Text="{Binding Source={x:Reference Root}, Path=Date}"
-            TextColor="{StaticResource SecondaryTextColor}"
-            FontSize="{StaticResource DateFontSize}"
-            HorizontalTextAlignment="Center"
-            LineBreakMode="NoWrap" />
+                <Label Text="{TemplateBinding Date}"
+                       TextColor="{StaticResource SecondaryTextColor}"
+                       FontSize="{StaticResource DateFontSize}"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="NoWrap" />
 
-    </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ControlTemplate>
+    </ContentView.ControlTemplate>
 </ContentView>

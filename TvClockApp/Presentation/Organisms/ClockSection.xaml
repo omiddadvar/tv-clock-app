@@ -4,24 +4,27 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:atoms="clr-namespace:TvClockApp.Presentation.Atoms"
-    xmlns:molecules="clr-namespace:TvClockApp.Presentation.Molecules"
-    x:Name="Root">
+    xmlns:molecules="clr-namespace:TvClockApp.Presentation.Molecules">
 
-    <Grid RowDefinitions="*,Auto" RowSpacing="32"
-          HorizontalOptions="Center" VerticalOptions="Center">
+    <ContentView.ControlTemplate>
+        <ControlTemplate>
+            <Grid RowDefinitions="*,Auto" RowSpacing="32"
+                  HorizontalOptions="Center" VerticalOptions="Center">
 
-        <atoms:GlassCard Grid.Row="0">
-            <molecules:TimeDisplayGroup
-                Time="{Binding Source={x:Reference Root}, Path=Time}"
-                Date="{Binding Source={x:Reference Root}, Path=Date}" />
-        </atoms:GlassCard>
+                <atoms:GlassCard Grid.Row="0">
+                    <molecules:TimeDisplayGroup
+                        Time="{TemplateBinding Time}"
+                        Date="{TemplateBinding Date}" />
+                </atoms:GlassCard>
 
-        <Label
-            Grid.Row="1"
-            Text="{Binding Source={x:Reference Root}, Path=LocationName}"
-            TextColor="{StaticResource CaptionTextColor}"
-            FontSize="{StaticResource LocationCaptionFontSize}"
-            HorizontalTextAlignment="Center"
-            LineBreakMode="NoWrap" />
-    </Grid>
+                <Label
+                    Grid.Row="1"
+                    Text="{TemplateBinding LocationName}"
+                    TextColor="{StaticResource CaptionTextColor}"
+                    FontSize="{StaticResource LocationCaptionFontSize}"
+                    HorizontalTextAlignment="Center"
+                    LineBreakMode="NoWrap" />
+            </Grid>
+        </ControlTemplate>
+    </ContentView.ControlTemplate>
 </ContentView>
