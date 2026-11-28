@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="TvClockApp.Presentation.Pages.SettingsPage"
+    x:Name="PageRoot"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:entities="clr-namespace:TvClockApp.Domain.Entities;assembly=TvClockApp"
@@ -11,11 +12,9 @@
 
     <Grid RowDefinitions="*,Auto" Padding="64" RowSpacing="48">
 
-        <!-- Scrollable config area -->
         <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Never">
             <VerticalStackLayout Spacing="40" HorizontalOptions="Center" MaximumWidthRequest="900">
 
-                <!-- Title -->
                 <Label
                     Text="Settings"
                     TextColor="{StaticResource PrimaryTextColor}"
@@ -67,13 +66,32 @@
                                     </Border.StrokeShape>
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.SelectColorCommand}"
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.SelectColorCommand}"
                                             CommandParameter="{Binding .}" />
                                     </Border.GestureRecognizers>
                                 </Border>
                             </DataTemplate>
                         </CollectionView.ItemTemplate>
                     </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Live preview of the selected color (replaces the fragile per-tile ring) -->
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Preview"
+                        TextColor="{StaticResource SecondaryTextColor}"
+                        FontSize="32" />
+
+                    <Border
+                        WidthRequest="240"
+                        HeightRequest="120"
+                        Stroke="{StaticResource GlassStrokeBrush}"
+                        StrokeThickness="2"
+                        BackgroundColor="{Binding SelectedBackgroundHex}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                    </Border>
                 </VerticalStackLayout>
 
             </VerticalStackLayout>
