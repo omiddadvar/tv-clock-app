@@ -33,7 +33,7 @@
     <x:Double x:Key="GlassCornerRadius">32</x:Double>
     <x:Double x:Key="GlassStrokeThickness">1.5</x:Double>
 
-    <x:Double x:Key="TimeFontSize">180</x:Double>
+    <x:Double x:Key="TimeFontSize">140</x:Double>
     <x:Double x:Key="DateFontSize">52</x:Double>
     <x:Double x:Key="LocationCaptionFontSize">40</x:Double>
 

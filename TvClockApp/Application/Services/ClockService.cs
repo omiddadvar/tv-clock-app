@@ -1,4 +1,5 @@
-﻿using TvClockApp.Domain.Entities;
+﻿using System.Globalization;
+using TvClockApp.Domain.Entities;
 
 namespace TvClockApp.Application.Services;
 
@@ -19,7 +20,7 @@ public sealed class ClockService
     }
 
     public string GetFormattedTime(LocationSetting? location)
-        => GetNowIn(location).ToString("HH:mm:ss");
+        => GetNowIn(location).ToString("h:mm:ss tt", CultureInfo.InvariantCulture);
 
     public string GetFormattedDate(LocationSetting? location)
         => GetNowIn(location).ToString("dddd, dd MMMM yyyy");
